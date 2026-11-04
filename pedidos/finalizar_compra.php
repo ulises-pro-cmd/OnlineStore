@@ -62,7 +62,7 @@ while ($producto = $resultado->fetch_assoc()) {
     ];
 }
 
-$iva = $subtotal * 0.05; // <- CORREGIDO (agregado el *)
+$iva = $subtotal * 0.21; // IVA del 21%
 $total_final = $subtotal + $iva;
 
 $conexion->begin_transaction();

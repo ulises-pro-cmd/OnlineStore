@@ -52,8 +52,8 @@ foreach ($productos_carrito as $item) {
     $subtotal_general += $subtotal_producto;
 }
 
-// Cálculo de IVA (5%) y Total final
-$iva = $subtotal_general * 0.05;
+// Cálculo de IVA (21%) y Total final
+$iva = $subtotal_general * 0.21;
 $total_final = $subtotal_general + $iva;
 
 // Lógica de compra mínima
@@ -204,7 +204,7 @@ $cumple_minimo = ($total_final >= $monto_minimo);
                         </div>
 
                         <div class="resumen-linea">
-                            <span>IVA (5%)</span>
+                            <span>IVA (21%)</span>
                             <span>$<?php echo number_format($iva, 2, ',', '.'); ?></span>
                         </div>
 
