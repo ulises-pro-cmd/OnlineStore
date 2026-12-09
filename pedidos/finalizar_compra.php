@@ -19,8 +19,14 @@ if (empty($carrito) || $_SERVER["REQUEST_METHOD"] !== "POST") {
 
 $direccion = isset($_POST['direccion']) ? trim($_POST['direccion']) : ''; // Direccion de entrega.
 $telefono = isset($_POST['telefono']) ? trim($_POST['telefono']) : ''; // Telefono del cliente.
-$metodo_pago = isset($_POST['metodo_pago']) ? trim($_POST['metodo_pago']) : 'Efectivo'; // Forma de pago.
+$metodo_pago = isset($_POST['metodo_pago']) ? trim($_POST['metodo_pago']) : 'Efectivo en Entrega'; // Forma de pago.
 $notas     = $_POST['notas'] ?? ''; // Nota opcional del cliente.
+
+// Por ahora solo tengo habilitado el pago en efectivo al recibir el pedido.
+if ($metodo_pago !== 'Efectivo en Entrega') {
+    header("Location: ../checkout.php");
+    exit();
+}
 
 // Primero se comprueba el stock actual para no iniciar una compra imposible.
 // 1. Verificar stock disponible para CADA producto antes de iniciar la compra

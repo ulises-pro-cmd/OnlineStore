@@ -49,8 +49,6 @@ if (empty($carrito)) {
                     <label>Método de Pago:</label>
                     <select name="metodo_pago" required>
                         <option value="Efectivo en Entrega">Efectivo al recibir</option>
-                        <option value="Transferencia Bancaria">Transferencia Bancaria / Mercado Pago</option>
-                        <option value="Tarjeta de Crédito/Débito">Tarjeta de Crédito / Débito</option>
                     </select>
                 </div>
 
