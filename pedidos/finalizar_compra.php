@@ -1,5 +1,5 @@
 <?php
-// Convierte el carrito en una venta usando una transacción para mantener la consistencia.
+// Paso el carrito a una venta y actualizo el stock en una transaccion.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -9,18 +9,18 @@ if (!isset($_SESSION["usuario_id"])) {
 
 include __DIR__ . "/../config/conexion.php";
 
-$usuario_id = $_SESSION["usuario_id"];
-$carrito = isset($_SESSION['carrito']) ? $_SESSION['carrito'] : [];
+$usuario_id = $_SESSION["usuario_id"]; // Usuario que esta haciendo la compra.
+$carrito = isset($_SESSION['carrito']) ? $_SESSION['carrito'] : []; // Productos que se van a guardar.
 
 if (empty($carrito) || $_SERVER["REQUEST_METHOD"] !== "POST") {
         header("Location: ../carrito.php");
     exit();
 }
 
-$direccion = isset($_POST['direccion']) ? trim($_POST['direccion']) : '';
-$telefono = isset($_POST['telefono']) ? trim($_POST['telefono']) : '';
-$metodo_pago = isset($_POST['metodo_pago']) ? trim($_POST['metodo_pago']) : 'Efectivo';
-$notas     = $_POST['notas'] ?? '';
+$direccion = isset($_POST['direccion']) ? trim($_POST['direccion']) : ''; // Direccion de entrega.
+$telefono = isset($_POST['telefono']) ? trim($_POST['telefono']) : ''; // Telefono del cliente.
+$metodo_pago = isset($_POST['metodo_pago']) ? trim($_POST['metodo_pago']) : 'Efectivo'; // Forma de pago.
+$notas     = $_POST['notas'] ?? ''; // Nota opcional del cliente.
 
 // Primero se comprueba el stock actual para no iniciar una compra imposible.
 // 1. Verificar stock disponible para CADA producto antes de iniciar la compra

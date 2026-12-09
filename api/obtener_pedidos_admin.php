@@ -1,5 +1,5 @@
 <?php
-// Devuelve en HTML la tabla de pedidos y sus detalles para el panel administrativo.
+// Armo la tabla de pedidos que se carga dentro del panel.
 session_start();
 include __DIR__ . "/../config/conexion.php";
 

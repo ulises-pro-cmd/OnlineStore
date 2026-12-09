@@ -1,5 +1,5 @@
 <?php
-// Quita del carrito el producto identificado por el parámetro id.
+// Quito del carrito el producto que llega en el parametro id.
 session_start();
 if (isset($_GET['id'])) {
     $id = intval($_GET['id']);

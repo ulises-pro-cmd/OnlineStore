@@ -1,5 +1,5 @@
 <?php
-// Calcula y muestra reportes de ventas filtrados por fecha y estado.
+// En esta pagina saco los reportes usando las fechas y el estado elegido.
 session_start();
 
 if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
@@ -9,12 +9,12 @@ if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
 
 include __DIR__ . '/config/conexion.php';
 
-$hoy = date('Y-m-d');
-$primer_dia_mes = date('Y-m-01');
-$desde = $_GET['desde'] ?? $primer_dia_mes;
-$hasta = $_GET['hasta'] ?? $hoy;
-$estado_filtro = $_GET['estado'] ?? '';
-$estados_validos = ['pendiente', 'atendido', 'cancelado'];
+$hoy = date('Y-m-d'); // Fecha de hoy para usarla como limite.
+$primer_dia_mes = date('Y-m-01'); // Primer dia del mes actual.
+$desde = $_GET['desde'] ?? $primer_dia_mes; // Fecha inicial del reporte.
+$hasta = $_GET['hasta'] ?? $hoy; // Fecha final del reporte.
+$estado_filtro = $_GET['estado'] ?? ''; // Estado por el que quiero filtrar.
+$estados_validos = ['pendiente', 'atendido', 'cancelado']; // Estados permitidos.
 
 // Normalizar las fechas y el estado evita filtros inválidos o resultados inesperados.
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $desde) || !strtotime($desde)) {

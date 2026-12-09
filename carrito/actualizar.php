@@ -1,12 +1,12 @@
 <?php
-// Valida y actualiza la cantidad de un producto ya presente en el carrito.
+// Cambio la cantidad de un producto que ya esta en el carrito.
 session_start();
 
 include __DIR__ . "/../config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['producto_id'])) {
-    $id = intval($_POST['producto_id']);
-    $cantidad_solicitada = isset($_POST['cantidad']) ? intval($_POST['cantidad']) : 1;
+    $id = intval($_POST['producto_id']); // Producto cuya cantidad voy a cambiar.
+    $cantidad_solicitada = isset($_POST['cantidad']) ? intval($_POST['cantidad']) : 1; // Cantidad que envio desde el formulario.
 
     // Forzar que la cantidad esté entre 1 y 20
     $cantidad = min(20, max(1, $cantidad_solicitada));

@@ -1,5 +1,5 @@
 <?php
-// Carga un producto existente, permite editarlo y guarda sus cambios.
+// Busco un producto, muestro sus datos y guardo los cambios del administrador.
 session_start();
 
 require_once __DIR__ . '/includes/autenticacion_admin.php';
@@ -11,8 +11,8 @@ if (!isset($_SESSION["usuario_id"])) {
 
 include __DIR__ . "/config/conexion.php";
 
-$mensaje = "";
-$id = $_GET["id"] ?? null;
+$mensaje = ""; // Aviso que aparece despues de editar el producto.
+$id = $_GET["id"] ?? null; // ID del producto que quiero modificar.
 
 if (!$id) {
     header("Location: tienda.php");

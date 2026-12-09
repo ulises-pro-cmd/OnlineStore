@@ -1,5 +1,5 @@
 <?php
-// Añade productos al carrito y responde con redirección o JSON cuando se usa AJAX.
+// Agrego productos al carrito y respondo distinto si la pagina uso AJAX.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -9,7 +9,7 @@ if (!isset($_SESSION["usuario_id"])) {
 
 include __DIR__ . "/../config/conexion.php";
 
-$es_ajax = isset($_SERVER['HTTP_X_REQUESTED_WITH'])
+$es_ajax = isset($_SERVER['HTTP_X_REQUESTED_WITH']) // Me fijo si la peticion viene desde AJAX.
     && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["producto_id"])) {

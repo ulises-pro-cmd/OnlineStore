@@ -1,5 +1,5 @@
 <?php
-// Muestra el carrito de la sesión y calcula sus subtotales e importe final.
+// Muestro lo que tiene el carrito y calculo los importes de la compra.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {

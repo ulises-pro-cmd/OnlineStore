@@ -1,5 +1,5 @@
 <?php
-// Lista las compras realizadas por el cliente actualmente autenticado.
+// Muestro las compras que hizo el cliente que inicio sesion.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -8,7 +8,7 @@ if (!isset($_SESSION["usuario_id"])) {
 }
 
 include __DIR__ . "/config/conexion.php";
-$usuario_id = $_SESSION["usuario_id"];
+$usuario_id = $_SESSION["usuario_id"]; // Uso este ID para mostrar solo sus compras.
 
 // Consultar compras del cliente logueado
 $stmt = $conexion->prepare("SELECT * FROM ventas WHERE usuario_id = ? ORDER BY fecha DESC");

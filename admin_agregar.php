@@ -1,5 +1,5 @@
 <?php
-// Formulario y proceso para crear nuevos productos en el catálogo.
+// En este archivo agrego productos nuevos al catalogo.
 session_start();
 
 require_once __DIR__ . '/includes/autenticacion_admin.php';
@@ -12,7 +12,7 @@ if (!isset($_SESSION["usuario_id"])) {
 
 include __DIR__ . "/config/conexion.php";
 
-$mensaje = "";
+$mensaje = ""; // Mensaje que muestro despues de guardar o si ocurre un error.
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nombre = $_POST["nombre"];

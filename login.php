@@ -1,5 +1,5 @@
 <?php
-// Valida las credenciales recibidas y crea la sesión del usuario.
+// Reviso el correo y la contraseña para iniciar la sesion.
 
 session_start();
 
@@ -8,8 +8,8 @@ include __DIR__ . "/config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $email = $_POST["email"];
-    $password = $_POST["password"];
+    $email = $_POST["email"]; // Correo que escribio el usuario.
+    $password = $_POST["password"]; // Contraseña que voy a comprobar.
 
 
     // Buscar el usuario por email

@@ -1,5 +1,5 @@
 <?php
-// Presenta el formulario de datos de entrega y pago antes de confirmar la compra.
+// Muestro el formulario donde se completan los datos antes de comprar.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -9,7 +9,7 @@ if (!isset($_SESSION["usuario_id"])) {
 
 include __DIR__ . "/config/conexion.php";
 
-$carrito = isset($_SESSION['carrito']) ? $_SESSION['carrito'] : [];
+$carrito = isset($_SESSION['carrito']) ? $_SESSION['carrito'] : []; // Productos que voy a comprar.
 
 // No se puede confirmar una compra sin productos seleccionados.
 if (empty($carrito)) {

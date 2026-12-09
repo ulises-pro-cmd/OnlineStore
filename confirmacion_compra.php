@@ -1,5 +1,5 @@
 <?php
-// Confirma visualmente una compra y muestra sus datos al cliente propietario.
+// Muestro que la compra termino y enseño sus datos al cliente.
 session_start();
 
 if (!isset($_SESSION["usuario_id"]) || !isset($_GET['id'])) {
@@ -9,8 +9,8 @@ if (!isset($_SESSION["usuario_id"]) || !isset($_GET['id'])) {
 
 include __DIR__ . "/config/conexion.php";
 
-$venta_id = intval($_GET['id']);
-$usuario_id = $_SESSION["usuario_id"];
+$venta_id = intval($_GET['id']); // Compra que quiero consultar.
+$usuario_id = $_SESSION["usuario_id"]; // Usuario dueño de la compra.
 
 // Consultar los datos de la venta asegurando que pertenezca al usuario logueado
 $stmt = $conexion->prepare("SELECT * FROM ventas WHERE id = ? AND usuario_id = ?");

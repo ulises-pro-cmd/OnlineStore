@@ -1,5 +1,5 @@
 <?php
-// Genera la vista imprimible del pedido para uso exclusivo del administrador.
+// Armo la vista del pedido para que el administrador pueda imprimirla o guardarla.
 session_start();
 
 // Validar que el usuario logueado sea administrador
@@ -10,7 +10,7 @@ if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin' || !iss
 
 include __DIR__ . "/../config/conexion.php";
 
-$venta_id = intval($_GET['id']);
+$venta_id = intval($_GET['id']); // ID del pedido que voy a mostrar.
 
 // Consultar la venta y los datos del cliente
 $stmt = $conexion->prepare("SELECT v.*, u.nombre AS usuario_nombre, u.email 

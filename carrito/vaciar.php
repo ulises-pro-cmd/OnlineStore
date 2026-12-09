@@ -1,5 +1,5 @@
 <?php
-// Vacía por completo el carrito almacenado en la sesión del cliente.
+// Dejo el carrito vacio para empezar una compra nueva.
 session_start();
 $_SESSION['carrito'] = [];
 header("Location: ../carrito.php");

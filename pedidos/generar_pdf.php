@@ -1,5 +1,5 @@
 <?php
-// Genera el recibo imprimible de una compra perteneciente al cliente autenticado.
+// Armo el recibo de una compra para que el cliente pueda imprimirlo.
 session_start();
 
 if (!isset($_SESSION["usuario_id"]) || !isset($_GET['id'])) {
@@ -9,8 +9,8 @@ if (!isset($_SESSION["usuario_id"]) || !isset($_GET['id'])) {
 
 include __DIR__ . "/../config/conexion.php";
 
-$venta_id = intval($_GET['id']);
-$usuario_id = $_SESSION["usuario_id"];
+$venta_id = intval($_GET['id']); // Compra que voy a convertir en recibo.
+$usuario_id = $_SESSION["usuario_id"]; // Usuario que puede ver ese recibo.
 
 // Validar que la compra pertenezca al usuario activo
 $stmt = $conexion->prepare("SELECT v.*, u.nombre AS usuario_nombre, u.email FROM ventas v JOIN usuarios u ON v.usuario_id = u.id WHERE v.id = ? AND v.usuario_id = ?");

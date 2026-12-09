@@ -1,5 +1,5 @@
 <?php
-// Recibe la respuesta de Google OAuth, identifica al usuario e inicia su sesión.
+// Recibo la respuesta de Google, busco al usuario y comienzo su sesion.
 session_start();
 require_once __DIR__ . '/config/google_config.php';
 include __DIR__ . "/config/conexion.php";
@@ -13,9 +13,9 @@ if (isset($_GET['code'])) {
         $google_oauth = new Google_Service_Oauth2($client);
         $google_account_info = $google_oauth->userinfo->get();
         
-        $google_id = $google_account_info->id;
-        $email = $google_account_info->email;
-        $nombre = $google_account_info->name;
+        $google_id = $google_account_info->id; // ID unico que entrega Google.
+        $email = $google_account_info->email; // Correo de la cuenta de Google.
+        $nombre = $google_account_info->name; // Nombre que voy a mostrar en la tienda.
 
         // Limpiar el carrito al iniciar sesiÃ³n con Google.
         $_SESSION["carrito"] = [];

@@ -1,14 +1,14 @@
 <?php
-// Valida los datos del formulario, cifra la contraseña y registra al nuevo cliente.
+// Reviso los datos, guardo la contraseña de forma segura y creo el usuario.
 
 include __DIR__ . "/config/conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $nombre = $_POST["nombre"];
-    $email = $_POST["email"];
-    $password = $_POST["password"];
-    $confirmar_password = $_POST["confirmar_password"];
+    $nombre = $_POST["nombre"]; // Nombre del nuevo usuario.
+    $email = $_POST["email"]; // Correo que voy a registrar.
+    $password = $_POST["password"]; // Contraseña elegida.
+    $confirmar_password = $_POST["confirmar_password"]; // Repeticion de la contraseña.
 
     if (strlen($password) < 10) {
         echo "

@@ -1,5 +1,5 @@
 <?php
-// Catálogo principal: filtra productos, controla permisos y muestra el stock.
+// En esta pagina muestro los productos y controlo lo que puede hacer cada usuario.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -9,34 +9,33 @@ if (!isset($_SESSION["usuario_id"])) {
 
 include __DIR__ . "/config/conexion.php";
 
-$busqueda = isset($_GET['buscar']) ? trim($_GET['buscar']) : '';
-$categoria_filtro = isset($_GET['categoria']) ? trim($_GET['categoria']) : '';
+$busqueda = isset($_GET['buscar']) ? trim($_GET['buscar']) : ''; // Texto que escribio el usuario para buscar.
+$categoria_filtro = isset($_GET['categoria']) ? trim($_GET['categoria']) : ''; // Categoria seleccionada en el menu.
 
-// Construir la consulta dinámicamente permite combinar búsqueda y categoría.
-// Los valores del usuario se pasan como parámetros para evitar inyección SQL.
-$sql = "SELECT * FROM productos WHERE 1=1";
-$params = [];
-$types = "";
+// Voy armando la consulta segun los filtros que se hayan usado.
+$sql = "SELECT * FROM productos WHERE 1=1"; // Consulta base para traer productos.
+$params = []; // Valores que despues voy a enviar a la consulta.
+$types = ""; // Tipo de cada valor que se agrega a la consulta.
 
 if (!empty($busqueda)) {
     $termino_limpio = preg_replace('/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]/u', '', $busqueda);
     $patron_aproximado = "%";
     
     if (mb_strlen($termino_limpio) > 2) {
-        $caracteres = mb_str_split($termino_limpio);
+        $caracteres = mb_str_split($termino_limpio); // Separo el texto para que la busqueda sea mas flexible.
         $patron_aproximado .= implode("%", $caracteres) . "%";
     } else {
         $patron_aproximado .= $busqueda . "%";
     }
 
     $sql .= " AND (nombre LIKE ? OR categoria LIKE ? OR descripcion LIKE ?)";
-    $params[] = $patron_aproximado;
-    $params[] = $patron_aproximado;
-    $params[] = $patron_aproximado;
+    $params[] = $patron_aproximado; // Lo busco por nombre.
+    $params[] = $patron_aproximado; // Tambien lo busco por categoria.
+    $params[] = $patron_aproximado; // Y por descripcion.
     $types .= "sss";
 }
 
-if (!empty($categoria_filtro)) {
+if (!empty($categoria_filtro)) { // Si eligio una categoria, tambien la agrego al filtro.
     $sql .= " AND categoria = ?";
     $params[] = $categoria_filtro;
     $types .= "s";
@@ -44,18 +43,17 @@ if (!empty($categoria_filtro)) {
 
 $sql .= " ORDER BY id DESC";
 
-$stmt = $conexion->prepare($sql);
+$stmt = $conexion->prepare($sql); // Preparo la consulta antes de ejecutarla.
 
 if (!empty($params)) {
     $stmt->bind_param($types, ...$params);
 }
 
 $stmt->execute();
-$resultado = $stmt->get_result();
+$resultado = $stmt->get_result(); // Resultado que voy a recorrer para mostrar las tarjetas.
 
-// Estas categorías deben coincidir con las opciones que se muestran en el menú lateral.
-// Corrección: Array de categorías unificado con los botones del menú lateral
-$categorias_lista = ["Lácteos", "Bebidas", "Almacén", "Limpieza", "Frutas y Verduras", "Carnes"];
+// Mantengo estas categorias iguales a las que aparecen en el menu lateral.
+$categorias_lista = ["Lácteos", "Bebidas", "Almacén", "Limpieza", "Frutas y Verduras", "Carnes"]; // Lista de categorias que uso en la tienda.
 ?>
 
 <!DOCTYPE html>
@@ -238,8 +236,8 @@ $categorias_lista = ["Lácteos", "Bebidas", "Almacén", "Limpieza", "Frutas y Ve
 
                                 <!-- Botón de compra: se muestra a cualquier usuario registrado que NO sea 'admin' -->
 <?php 
-// Obtenemos el rol actual de la sesión (si existe)
-$rol_usuario = isset($_SESSION['rol']) ? strtolower(trim($_SESSION['rol'])) : '';
+// Guardo el rol actual para saber si puede comprar o administrar.
+$rol_usuario = isset($_SESSION['rol']) ? strtolower(trim($_SESSION['rol'])) : ''; // Rol del usuario conectado.
 
 // Verificamos si NO es administrador
 if ($rol_usuario !== 'admin' && $rol_usuario !== 'administrador'): 

@@ -1,5 +1,5 @@
 <?php
-// Página inicial protegida para usuarios que ya iniciaron sesión.
+// Esta pagina solo se puede ver despues de iniciar sesion.
 
 session_start();
 
