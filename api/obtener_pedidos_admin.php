@@ -1,4 +1,5 @@
 <?php
+// Devuelve en HTML la tabla de pedidos y sus detalles para el panel administrativo.
 session_start();
 include __DIR__ . "/../config/conexion.php";
 

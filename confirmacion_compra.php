@@ -1,4 +1,5 @@
 <?php
+// Confirma visualmente una compra y muestra sus datos al cliente propietario.
 session_start();
 
 if (!isset($_SESSION["usuario_id"]) || !isset($_GET['id'])) {

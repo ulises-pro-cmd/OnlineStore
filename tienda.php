@@ -1,4 +1,5 @@
 <?php
+// Catálogo principal: filtra productos, controla permisos y muestra el stock.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -11,6 +12,8 @@ include __DIR__ . "/config/conexion.php";
 $busqueda = isset($_GET['buscar']) ? trim($_GET['buscar']) : '';
 $categoria_filtro = isset($_GET['categoria']) ? trim($_GET['categoria']) : '';
 
+// Construir la consulta dinámicamente permite combinar búsqueda y categoría.
+// Los valores del usuario se pasan como parámetros para evitar inyección SQL.
 $sql = "SELECT * FROM productos WHERE 1=1";
 $params = [];
 $types = "";
@@ -50,6 +53,7 @@ if (!empty($params)) {
 $stmt->execute();
 $resultado = $stmt->get_result();
 
+// Estas categorías deben coincidir con las opciones que se muestran en el menú lateral.
 // Corrección: Array de categorías unificado con los botones del menú lateral
 $categorias_lista = ["Lácteos", "Bebidas", "Almacén", "Limpieza", "Frutas y Verduras", "Carnes"];
 ?>
@@ -266,6 +270,7 @@ if ($rol_usuario !== 'admin' && $rol_usuario !== 'administrador'):
     <!-- Contenedor para la notificación flotante (Toast) -->
 <div id="toast-container" class="toast-container"></div>
 
+<!-- Funciones de avisos visuales para eventos del carrito y administración. -->
 <script>
     function mostrarToastAgregado(producto) {
         const container = document.getElementById('toast-container');
@@ -467,6 +472,7 @@ $mensajes_carrito = isset($_SESSION['toast_mensajes']) && is_array($_SESSION['to
 
 
 <?php if (isset($_SESSION['rol']) && strtolower($_SESSION['rol']) === 'admin'): ?>
+<!-- Actualiza el stock de las tarjetas sin recargar toda la página. -->
 <script>
 let conteoAnterior = null;
 const stocksBajosAvisados = new Set();
@@ -578,6 +584,7 @@ verificarNuevosPedidos();
 <?php endif; ?>
 
 
+<!-- Refresca el contador de pedidos pendientes para usuarios administradores. -->
 <script>
 function actualizarStockEnTiempoReal() {
         fetch('api/obtener_stock.php')

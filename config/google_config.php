@@ -1,4 +1,5 @@
 <?php
+// Configura el cliente OAuth de Google sin guardar credenciales directamente en el código.
 require_once __DIR__ . '/../google-api-php-client/vendor/autoload.php'; 
 // o la ruta exacta donde hayas colocado el autoload.php de la librería descargada
 

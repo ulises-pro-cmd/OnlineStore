@@ -1,4 +1,5 @@
 <?php
+// Formulario y proceso para crear nuevos productos en el catálogo.
 session_start();
 
 require_once __DIR__ . '/includes/autenticacion_admin.php';

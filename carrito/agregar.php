@@ -1,4 +1,5 @@
 <?php
+// Añade productos al carrito y responde con redirección o JSON cuando se usa AJAX.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {

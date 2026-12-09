@@ -1,4 +1,5 @@
 <?php
+// Endpoint JSON utilizado para mantener el stock visible actualizado en la tienda.
 header('Content-Type: application/json');
 include __DIR__ . "/../config/conexion.php";
 

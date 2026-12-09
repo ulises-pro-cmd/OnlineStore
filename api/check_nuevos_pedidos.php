@@ -1,4 +1,5 @@
 <?php
+// Endpoint AJAX que informa cuántos pedidos siguen pendientes.
 session_start();
 header('Content-Type: application/json');
 

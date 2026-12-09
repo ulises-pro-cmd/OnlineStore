@@ -1,4 +1,5 @@
 <?php
+// Cierra la sesión, limpia el carrito y devuelve al usuario al inicio.
 
 session_start();
 

@@ -1,4 +1,5 @@
 <?php
+// Presenta el formulario de datos de entrega y pago antes de confirmar la compra.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -10,6 +11,7 @@ include __DIR__ . "/config/conexion.php";
 
 $carrito = isset($_SESSION['carrito']) ? $_SESSION['carrito'] : [];
 
+// No se puede confirmar una compra sin productos seleccionados.
 if (empty($carrito)) {
     header("Location: carrito.php");
     exit();
@@ -31,6 +33,7 @@ if (empty($carrito)) {
             <h2><i class="fa-solid fa-truck-fast"></i> Datos de Entrega y Pago</h2>
             <p>Por favor completa los siguientes datos para finalizar tu pedido.</p>
 
+            <!-- Los datos se envían al proceso transaccional de finalización. -->
             <form action="pedidos/finalizar_compra.php" method="POST" class="form-checkout">
                 <div class="form-group">
                     <label>Dirección de Envío:</label>

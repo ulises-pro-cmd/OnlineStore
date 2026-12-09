@@ -1,4 +1,5 @@
 <?php
+// Carga un producto existente, permite editarlo y guarda sus cambios.
 session_start();
 
 require_once __DIR__ . '/includes/autenticacion_admin.php';

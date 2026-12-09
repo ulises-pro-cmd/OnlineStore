@@ -1,4 +1,5 @@
 <?php
+// Genera la vista imprimible del pedido para uso exclusivo del administrador.
 session_start();
 
 // Validar que el usuario logueado sea administrador

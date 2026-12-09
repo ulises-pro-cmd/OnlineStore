@@ -1,13 +1,16 @@
+<!-- Componente reutilizable de avisos para nuevos pedidos y cambios de stock. -->
 <div id="admin-global-toast-container" class="toast-container"></div>
 
 <script>
 (function() {
+    // Encapsular el código evita que sus variables interfieran con otros scripts.
     const container = document.getElementById('admin-global-toast-container');
     if (!container) return;
 
     let pedidosAnteriores = null;
     const stocksAvisados = new Set();
 
+    // Crea un aviso temporal reutilizable para pedidos y stock.
     function mostrarNotificacionAdmin(titulo, nombre, descripcion, tipo) {
         const toast = document.createElement('div');
         toast.className = tipo === 'exito' ? 'toast' : 'toast toast-error';

@@ -1,4 +1,5 @@
 <?php
+// Valida y actualiza la cantidad de un producto ya presente en el carrito.
 session_start();
 
 include __DIR__ . "/../config/conexion.php";

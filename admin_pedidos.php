@@ -1,4 +1,5 @@
 <?php
+// Panel administrativo que consulta y actualiza los pedidos periódicamente.
 session_start();
 
 if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {

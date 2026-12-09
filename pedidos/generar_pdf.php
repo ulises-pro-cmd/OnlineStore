@@ -1,4 +1,5 @@
 <?php
+// Genera el recibo imprimible de una compra perteneciente al cliente autenticado.
 session_start();
 
 if (!isset($_SESSION["usuario_id"]) || !isset($_GET['id'])) {

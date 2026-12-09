@@ -1,4 +1,5 @@
 <?php
+// Convierte el carrito en una venta usando una transacción para mantener la consistencia.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {
@@ -21,6 +22,7 @@ $telefono = isset($_POST['telefono']) ? trim($_POST['telefono']) : '';
 $metodo_pago = isset($_POST['metodo_pago']) ? trim($_POST['metodo_pago']) : 'Efectivo';
 $notas     = $_POST['notas'] ?? '';
 
+// Primero se comprueba el stock actual para no iniciar una compra imposible.
 // 1. Verificar stock disponible para CADA producto antes de iniciar la compra
 foreach ($carrito as $producto_id => $cantidad_carrito) {
     $stmt_check = $conexion->prepare("SELECT stock, nombre FROM productos WHERE id = ?");
@@ -65,6 +67,7 @@ while ($producto = $resultado->fetch_assoc()) {
 $iva = $subtotal * 0.21; // IVA del 21%
 $total_final = $subtotal + $iva;
 
+// Desde aquí se guardan venta, detalles y descuentos de stock como una sola operación.
 $conexion->begin_transaction();
 
 try {

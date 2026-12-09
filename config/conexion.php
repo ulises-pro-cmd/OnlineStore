@@ -1,4 +1,5 @@
 <?php
+// Centraliza la conexión MySQL y permite usar configuración local o variables de entorno.
 
 $config_local = __DIR__ . '/conexion.local.php';
 if (is_file($config_local)) {

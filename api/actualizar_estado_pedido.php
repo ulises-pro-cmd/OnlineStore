@@ -1,4 +1,5 @@
 <?php
+// Endpoint AJAX que cambia el estado de una venta desde el panel de administración.
 session_start();
 include __DIR__ . "/../config/conexion.php";
 

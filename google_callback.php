@@ -1,4 +1,5 @@
 <?php
+// Recibe la respuesta de Google OAuth, identifica al usuario e inicia su sesión.
 session_start();
 require_once __DIR__ . '/config/google_config.php';
 include __DIR__ . "/config/conexion.php";

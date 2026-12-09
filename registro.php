@@ -1,4 +1,5 @@
 <?php
+// Valida los datos del formulario, cifra la contraseña y registra al nuevo cliente.
 
 include __DIR__ . "/config/conexion.php";
 

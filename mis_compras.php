@@ -1,4 +1,5 @@
 <?php
+// Lista las compras realizadas por el cliente actualmente autenticado.
 session_start();
 
 if (!isset($_SESSION["usuario_id"])) {

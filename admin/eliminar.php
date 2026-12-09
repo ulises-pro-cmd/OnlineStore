@@ -1,4 +1,5 @@
 <?php
+// Elimina un producto del catálogo y, si corresponde, su imagen asociada.
 session_start();
 
 require_once __DIR__ . '/../includes/autenticacion_admin.php';

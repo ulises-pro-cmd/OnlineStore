@@ -1,4 +1,5 @@
 <?php
+// Valida las credenciales recibidas y crea la sesión del usuario.
 
 session_start();
 

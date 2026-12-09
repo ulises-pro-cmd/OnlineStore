@@ -1,4 +1,5 @@
 <?php
+// Guardia común: solo permite continuar a usuarios autenticados con rol admin.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

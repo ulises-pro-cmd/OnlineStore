@@ -1,4 +1,5 @@
 <?php
+// Calcula y muestra reportes de ventas filtrados por fecha y estado.
 session_start();
 
 if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
@@ -15,6 +16,7 @@ $hasta = $_GET['hasta'] ?? $hoy;
 $estado_filtro = $_GET['estado'] ?? '';
 $estados_validos = ['pendiente', 'atendido', 'cancelado'];
 
+// Normalizar las fechas y el estado evita filtros inválidos o resultados inesperados.
 if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $desde) || !strtotime($desde)) {
     $desde = $primer_dia_mes;
 }
@@ -34,6 +36,7 @@ $parametros_filtro = $estado_filtro !== '' ? [$desde, $hasta, $estado_filtro] : 
 
 function ejecutarReporte(mysqli $conexion, string $sql, string $tipos = '', array $parametros = []): mysqli_result
 {
+    // Reutiliza la preparación de consultas de reportes con o sin parámetros.
     $stmt = $conexion->prepare($sql);
     if (!$stmt) {
         die('No se pudo preparar el reporte.');
