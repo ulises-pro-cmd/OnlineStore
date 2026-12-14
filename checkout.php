@@ -1,6 +1,7 @@
 <?php
 // Muestro el formulario donde se completan los datos antes de comprar.
 session_start();
+require_once __DIR__ . '/includes/seguridad.php';
 
 if (!isset($_SESSION["usuario_id"])) {
     header("Location: index.html");
@@ -35,6 +36,7 @@ if (empty($carrito)) {
 
             <!-- Los datos se envían al proceso transaccional de finalización. -->
             <form action="pedidos/finalizar_compra.php" method="POST" class="form-checkout">
+                <input type="hidden" name="token_csrf" value="<?php echo htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8'); ?>">
                 <div class="form-group">
                     <label>Dirección de Envío:</label>
                     <input type="text" name="direccion" required placeholder="Calle, número, piso/depto">

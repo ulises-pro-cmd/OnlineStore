@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/../includes/autenticacion_admin.php';
+require_once __DIR__ . '/../includes/seguridad.php';
 
 if (!isset($_SESSION["usuario_id"])) {
     header("Location: ../index.html");
@@ -11,8 +12,12 @@ if (!isset($_SESSION["usuario_id"])) {
 
 include __DIR__ . "/../config/conexion.php";
 
-if (isset($_GET["id"])) {
-    $id = $_GET["id"]; // Producto que quiero eliminar.
+if (isset($_REQUEST["id"])) {
+    if (!validar_token_csrf($_REQUEST['token_csrf'] ?? null)) {
+        http_response_code(403);
+        exit('Solicitud no válida.');
+    }
+    $id = (int) $_REQUEST["id"]; // Producto que quiero eliminar.
 
     // 1. Obtener el nombre de la imagen para borrarla del servidor
     $sql_img = "SELECT imagen FROM productos WHERE id = ?";
@@ -23,8 +28,10 @@ if (isset($_GET["id"])) {
 
     if ($res_img->num_rows == 1) {
         $prod = $res_img->fetch_assoc();
-        if ($prod["imagen"] != "default.jpg" && file_exists("uploads/" . $prod["imagen"])) {
-            unlink("uploads/" . $prod["imagen"]);
+        $imagen = basename($prod["imagen"]);
+        $ruta_imagen = __DIR__ . "/../uploads/" . $imagen;
+        if ($imagen != "default.jpg" && file_exists($ruta_imagen)) {
+            unlink($ruta_imagen);
         }
     }
     $stmt_img->close();
@@ -38,7 +45,7 @@ if (isset($_GET["id"])) {
         echo "
         <script>
             alert('Producto eliminado correctamente');
-            window.location.href = 'tienda.php';
+            window.location.href = '../tienda.php';
         </script>
         ";
     } else {

@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/includes/autenticacion_admin.php';
+require_once __DIR__ . '/includes/seguridad.php';
 
 if (!isset($_SESSION["usuario_id"])) {
     header("Location: index.html");
@@ -34,6 +35,10 @@ if (!$producto) {
 
 // Procesar actualización al enviar el formulario
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (!validar_token_csrf($_POST['token_csrf'] ?? null)) {
+        http_response_code(403);
+        exit('Solicitud no válida.');
+    }
     $nombre = $_POST["nombre"];
     $categoria = $_POST["categoria"];
     $descripcion = $_POST["descripcion"];
@@ -123,6 +128,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <?php echo $mensaje; ?>
 
             <form class="edit-form" action="admin_editar.php?id=<?php echo $id; ?>" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="token_csrf" value="<?php echo htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8'); ?>">
 
                 <!-- Nombre -->
                 <div class="input-group">

@@ -1,6 +1,7 @@
 <?php
 // En esta pagina saco los reportes usando las fechas y el estado elegido.
 session_start();
+require_once __DIR__ . '/includes/seguridad.php';
 
 if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
     header('Location: tienda.php');
@@ -288,7 +289,7 @@ $nombres_estado = [
                                         <span class="low-stock-amount"><i class="fa-solid fa-boxes-stacked"></i> <?php echo number_format((int) $producto_bajo['stock']); ?> unidades</span>
                                         <div class="low-stock-actions">
                                             <a class="low-stock-edit" href="admin_editar.php?id=<?php echo (int) $producto_bajo['id']; ?>" title="Editar producto"><i class="fa-solid fa-pen"></i></a>
-                                            <a class="low-stock-delete" href="admin/eliminar.php?id=<?php echo (int) $producto_bajo['id']; ?>" title="Eliminar producto" onclick="return confirm('¿Estás seguro de que deseas eliminar este producto?');"><i class="fa-solid fa-trash"></i></a>
+                                            <a class="low-stock-delete" href="admin/eliminar.php?id=<?php echo (int) $producto_bajo['id']; ?>&token_csrf=<?php echo urlencode(token_csrf()); ?>" title="Eliminar producto" onclick="return confirm('¿Estás seguro de que deseas eliminar este producto?');"><i class="fa-solid fa-trash"></i></a>
                                         </div>
                                     </div>
                                 </article>

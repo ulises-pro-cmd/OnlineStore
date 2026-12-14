@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/includes/autenticacion_admin.php';
+require_once __DIR__ . '/includes/seguridad.php';
 
 // Verificar inicio de sesión
 if (!isset($_SESSION["usuario_id"])) {
@@ -15,6 +16,10 @@ include __DIR__ . "/config/conexion.php";
 $mensaje = ""; // Mensaje que muestro despues de guardar o si ocurre un error.
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (!validar_token_csrf($_POST['token_csrf'] ?? null)) {
+        http_response_code(403);
+        exit('Solicitud no válida.');
+    }
     $nombre = $_POST["nombre"];
     $categoria = $_POST["categoria"];
     $descripcion = $_POST["descripcion"];
@@ -99,6 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <?php if ($mensaje): ?><div class="add-message"><?php echo $mensaje; ?></div><?php endif; ?>
 
             <form class="add-form" action="admin_agregar.php" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="token_csrf" value="<?php echo htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8'); ?>">
 
                 <!-- Nombre -->
                 <div class="input-group">

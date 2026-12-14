@@ -1,6 +1,7 @@
 <?php
 // Este es el panel donde reviso los pedidos y los actualizo cada cierto tiempo.
 session_start();
+require_once __DIR__ . '/includes/seguridad.php';
 
 if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
     header("Location: tienda.php");
@@ -38,6 +39,7 @@ if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
             </div>
 
             <div id="tabla-pedidos-container">
+                <input type="hidden" id="token-csrf" value="<?php echo htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8'); ?>">
                 <!-- Se carga dinámicamente con AJAX -->
             </div>
         </div>
@@ -73,6 +75,7 @@ if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
         const formData = new FormData();
         formData.append('venta_id', ventaId);
         formData.append('estado', nuevoEstado);
+        formData.append('token_csrf', document.getElementById('token-csrf').value);
 
         fetch('api/actualizar_estado_pedido.php', {
             method: 'POST',

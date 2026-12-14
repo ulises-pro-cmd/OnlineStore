@@ -1,6 +1,7 @@
 <?php
 // Paso el carrito a una venta y actualizo el stock en una transaccion.
 session_start();
+require_once __DIR__ . "/../includes/seguridad.php";
 
 if (!isset($_SESSION["usuario_id"])) {
     header("Location: ../index.html");
@@ -15,6 +16,11 @@ $carrito = isset($_SESSION['carrito']) ? $_SESSION['carrito'] : []; // Productos
 if (empty($carrito) || $_SERVER["REQUEST_METHOD"] !== "POST") {
         header("Location: ../carrito.php");
     exit();
+}
+
+if (!validar_token_csrf($_POST['token_csrf'] ?? null)) {
+    http_response_code(403);
+    exit('Solicitud no válida.');
 }
 
 $direccion = isset($_POST['direccion']) ? trim($_POST['direccion']) : ''; // Direccion de entrega.
@@ -86,7 +92,7 @@ try {
 
     // 3. Guardar detalles y actualizar stock en tiempo real
     $stmt_detalle = $conexion->prepare("INSERT INTO detalle_ventas (venta_id, producto_id, cantidad, precio_unitario) VALUES (?, ?, ?, ?)");
-    $stmt_stock = $conexion->prepare("UPDATE productos SET stock = stock - ? WHERE id = ?");
+    $stmt_stock = $conexion->prepare("UPDATE productos SET stock = stock - ? WHERE id = ? AND stock >= ?");
 
     foreach ($detalles as $det) {
         // Insertar detalle
@@ -94,8 +100,10 @@ try {
         $stmt_detalle->execute();
 
         // Descontar stock
-        $stmt_stock->bind_param("ii", $det['cantidad'], $det['producto_id']);
-        $stmt_stock->execute();
+        $stmt_stock->bind_param("iii", $det['cantidad'], $det['producto_id'], $det['cantidad']);
+        if (!$stmt_stock->execute() || $stmt_stock->affected_rows !== 1) {
+            throw new RuntimeException('El stock cambió durante la compra.');
+        }
     }
 
     $stmt_detalle->close();

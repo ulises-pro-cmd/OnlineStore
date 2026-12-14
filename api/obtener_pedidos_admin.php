@@ -1,7 +1,10 @@
 <?php
 // Armo la tabla de pedidos que se carga dentro del panel.
 session_start();
+require_once __DIR__ . "/../includes/seguridad.php";
 include __DIR__ . "/../config/conexion.php";
+
+exigir_administrador();
 
 $sql = "SELECT v.*, u.nombre AS cliente, u.email 
         FROM ventas v 

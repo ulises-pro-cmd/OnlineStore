@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Buscar el usuario por email
 
-    $sql = "SELECT id, nombre, email, password
+    $sql = "SELECT id, nombre, email, password, rol
             FROM usuarios
             WHERE email = ?";
 
@@ -40,6 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // Crear sesión
 
+            session_regenerate_id(true);
             $_SESSION["carrito"] = [];
             $_SESSION["usuario_id"] = (int) $usuario["id"];
             $_SESSION["nombre"] = $usuario["nombre"];

@@ -1,6 +1,7 @@
 <?php
 // En esta pagina muestro los productos y controlo lo que puede hacer cada usuario.
 session_start();
+require_once __DIR__ . '/includes/seguridad.php';
 
 if (!isset($_SESSION["usuario_id"])) {
     header("Location: index.html");
@@ -207,7 +208,7 @@ $categorias_lista = ["Lácteos", "Bebidas", "Almacén", "Limpieza", "Frutas y Ve
                                         <a href="admin_editar.php?id=<?php echo $producto['id']; ?>" class="btn-edit" title="Editar">
                                             <i class="fa-solid fa-pen-to-square"></i>
                                         </a>
-                                        <a href="admin/eliminar.php?id=<?php echo $producto['id']; ?>" class="btn-delete" title="Eliminar" onclick="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
+                                        <a href="admin/eliminar.php?id=<?php echo $producto['id']; ?>&token_csrf=<?php echo urlencode(token_csrf()); ?>" class="btn-delete" title="Eliminar" onclick="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
                                             <i class="fa-solid fa-trash"></i>
                                         </a>
                                     </div>
