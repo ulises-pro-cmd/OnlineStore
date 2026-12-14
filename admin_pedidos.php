@@ -38,8 +38,8 @@ if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
                 </span>
             </div>
 
+            <input type="hidden" id="token-csrf" value="<?php echo htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8'); ?>">
             <div id="tabla-pedidos-container">
-                <input type="hidden" id="token-csrf" value="<?php echo htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8'); ?>">
                 <!-- Se carga dinámicamente con AJAX -->
             </div>
         </div>
@@ -81,12 +81,20 @@ if (!isset($_SESSION['rol']) || strtolower($_SESSION['rol']) !== 'admin') {
             method: 'POST',
             body: formData
         })
-        .then(res => res.json())
+        .then(res => {
+            if (!res.ok) {
+                throw new Error('No se pudo actualizar el pedido.');
+            }
+            return res.json();
+        })
         .then(data => {
             if (data.status === 'success') {
                 cargarPedidos();
+            } else {
+                alert(data.message || 'No se pudo actualizar el pedido.');
             }
-        });
+        })
+        .catch(error => alert(error.message));
     }
 
     function toggleDetalle(id) {
